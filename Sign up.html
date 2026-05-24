@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up/sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Raleway:wght@400;600;700&display=swap');
+:root{
+  --bg:#060611;--gold:#c9a84c;--gold2:#f0cc6e;--gold3:#ffd97d;
+  --red:#8b1a1a;--silver:#9a96a8;--white:#f0ede8;--text:#c8c4d4;
+  --border:rgba(201,168,76,0.18);--border2:rgba(201,168,76,0.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Raleway','Segoe UI',sans-serif;color:var(--text);background:transparent}
+.hub{background:#060611;border:1px solid var(--border2);border-radius:18px;overflow:hidden;min-height:660px;position:relative}
+.bg-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.orb1{width:400px;height:400px;top:-100px;right:-80px;background:radial-gradient(circle,rgba(80,40,200,0.10) 0%,transparent 70%)}
+.orb2{width:300px;height:300px;bottom:-80px;left:-60px;background:radial-gradient(circle,rgba(180,100,20,0.09) 0%,transparent 70%)}
+.orb3{width:200px;height:200px;top:200px;left:30%;background:radial-gradient(circle,rgba(139,26,26,0.07) 0%,transparent 70%)}
+.tab-nav{display:flex;background:#040410;border-bottom:1px solid var(--border);position:relative;z-index:2}
+.tab-btn{flex:1;padding:1rem .4rem;background:none;border:none;color:var(--silver);font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:all .3s;border-bottom:2px solid transparent;font-family:'Raleway',sans-serif}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,0.04)}
+.tab-btn:hover:not(.active){color:var(--white);background:rgba(255,255,255,0.02)}
+.panel{display:none;padding:2rem 2.2rem;animation:fadeIn .35s ease;position:relative;z-index:1}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(0.8);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,0.5)}50%{box-shadow:0 0 0 5px rgba(46,204,113,0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes aiPulse{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0.4)}50%{box-shadow:0 0 0 6px rgba(167,139,250,0)}}
+
+.auth-wrap{max-width:420px;margin:0 auto}
+.auth-brand{text-align:center;margin-bottom:1.8rem}
+.auth-brand-rune{font-family:'Cinzel',serif;font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.3rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.3))}
+.auth-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--silver);letter-spacing:.25em;text-transform:uppercase;font-weight:400}
+.brand-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto}
+.auth-tabs{display:flex;margin-bottom:1.6rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+.auth-tab{flex:1;padding:.6rem;background:none;border:none;color:var(--silver);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;font-family:'Raleway',sans-serif;border-radius:8px}
+.auth-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060611}
+.google-btn{width:100%;padding:.85rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:10px;color:var(--white);font-size:.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:1.3rem;transition:all .3s;font-family:'Raleway',sans-serif;position:relative;overflow:hidden}
+.google-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent);background-size:200% 100%;animation:shimmer 3s infinite}
+.google-btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);transform:translateY(-1px)}
+.google-icon{width:18px;height:18px;flex-shrink:0}
+.divider{display:flex;align-items:center;gap:1rem;margin:1rem 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.divider span{font-size:.68rem;color:rgba(154,150,168,0.5);letter-spacing:.15em;text-transform:uppercase}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.65rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem;font-weight:700}
+.field input{width:100%;padding:.78rem 1rem;background:#0d0c1e;border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:.9rem;outline:none;transition:all .3s;font-family:'Raleway',sans-serif}
+.field input:focus{border-color:var(--gold);background:#0f0e22;box-shadow:0 0 0 3px rgba(201,168,76,0.08)}
+.field input::placeholder{color:rgba(154,150,168,0.3)}
+.field input.valid{border-color:rgba(46,204,113,0.6)}
+.field input.invalid{border-color:rgba(231,76,60,0.6)}
+.field-hint{font-size:.68rem;margin-top:.3rem;height:.9rem}
+.field-hint.ok{color:#2ecc71}.field-hint.err{color:#e74c3c}
+.username-wrap{position:relative}
+.username-wrap input{padding-left:2.2rem}
+.username-prefix{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;pointer-events:none}
+.avatar-preview{width:76px;height:76px;border-radius:50%;background:#0d0c1e;border:1.5px dashed rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;overflow:hidden;position:relative}
+.avatar-preview:hover{border-color:var(--gold);background:#111025}
+.avatar-icon{font-size:1.6rem;color:var(--gold);opacity:.5;font-family:'Cinzel',serif;font-weight:900}
+.avatar-label{font-size:.68rem;color:var(--silver);margin-top:.5rem;text-align:center;opacity:.6}
+.submit-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,#b8922a,var(--gold),var(--gold2));color:#060611;font-weight:700;font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;border:none;border-radius:10px;cursor:pointer;transition:all .3s;margin-top:.8rem;font-family:'Raleway',sans-serif}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,0.35)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:.4;cursor:default;transform:none}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(6,6,17,0.3);border-top-color:#060611;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:.5rem}
+.captcha-box{background:#0d0c1e;border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:1rem;margin:1.1rem 0}
+.captcha-label{font-size:.65rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:.6rem}
+.captcha-q{font-size:.83rem;color:var(--white);margin-bottom:.7rem;line-height:1.55}
+.captcha-options{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.captcha-opt{padding:.5rem;background:#0a0918;border:1px solid var(--border);border-radius:7px;color:var(--silver);font-size:.78rem;cursor:pointer;transition:all .2s;text-align:center;font-family:'Raleway',sans-serif}
+.captcha-opt:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06)}
+.captcha-opt.wrong{background:rgba(192,57,43,0.12);border-color:rgba(231,76,60,0.6);color:#e74c3c}
+.captcha-opt.correct{background:rgba(46,204,113,0.12);border-color:rgba(46,204,113,0.6);color:#2ecc71}
+.strength-bar{height:2px;border-radius:2px;background:rgba(255,255,255,0.06);margin-top:.4rem;overflow:hidden}
+.strength-fill{height:100%;border-radius:2px;transition:all .4s;width:0}
+.success-card{background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:14px;padding:2rem;text-align:center;animation:popIn .5s ease}
+.suc-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 30px rgba(201,168,76,0.25)}
+.suc-avatar img{width:100%;height:100%;object-fit:cover}
+.suc-avatar-placeholder{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;background:linear-gradient(135deg,#3d1500,#1a0d2e);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.8rem;color:var(--gold)}
+.success-name{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--white);margin-bottom:.25rem}
+.success-handle{font-size:.83rem;color:#2ecc71;margin-bottom:.5rem}
+.success-badge{display:inline-block;background:rgba(201,168,76,0.12);color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:.15em;padding:.22rem .75rem;border-radius:50px;text-transform:uppercase;border:1px solid rgba(201,168,76,0.25);margin-bottom:.9rem}
+.success-msg{font-size:.82rem;color:var(--silver);line-height:1.75}
+.logout-btn{margin-top:1.2rem;padding:.45rem 1.4rem;background:none;border:1px solid var(--border);border-radius:6px;color:rgba(154,150,168,0.6);font-size:.75rem;cursor:pointer;transition:all .3s;font-family:'Raleway',sans-serif}
+.logout-btn:hover{border-color:rgba(192,57,43,0.5);color:#c0392b}
+
+.ann-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.ann-header h2{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--white);letter-spacing:.05em}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.filter-btn{padding:.28rem .8rem;background:none;border:1px solid var(--border);border-radius:50px;color:var(--silver);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;font-family:'Raleway',sans-serif}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:#060611}
+.ann-list{display:flex;flex-direction:column;gap:.8rem}
+.ann-card{background:#0c0b1c;border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;position:relative;overflow:hidden;transition:all .3s}
+.ann-card:hover{border-color:var(--border2);transform:translateX(4px)}
+.ann-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2.5px;border-radius:0}
+.ann-card.cat-update::before{background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.ann-card.cat-alert::before{background:linear-gradient(180deg,#c0392b,#e74c3c)}
+.ann-card.cat-feature::before{background:linear-gradient(180deg,#4ecdc4,#2ecc71)}
+.ann-card.cat-event::before{background:linear-gradient(180deg,#a78bfa,#c4b5fd)}
+.ann-card.cat-patch::before{background:linear-gradient(180deg,#60a5fa,#93c5fd)}
+.ann-meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap}
+.ann-badge{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.15rem .5rem;border-radius:50px}
+.badge-update{background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid rgba(201,168,76,0.2)}
+.badge-alert{background:rgba(192,57,43,0.12);color:#e74c3c;border:1px solid rgba(231,76,60,0.2)}
+.badge-feature{background:rgba(78,205,196,0.12);color:#4ecdc4;border:1px solid rgba(78,205,196,0.2)}
+.badge-event{background:rgba(167,139,250,0.12);color:#a78bfa;border:1px solid rgba(167,139,250,0.2)}
+.badge-patch{background:rgba(96,165,250,0.12);color:#60a5fa;border:1px solid rgba(96,165,250,0.2)}
+.ann-time{font-size:.66rem;color:rgba(154,150,168,0.4)}
+.ann-pinned{font-size:.66rem;color:var(--gold)}
+.ann-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--white);margin-bottom:.32rem}
+.ann-body{font-size:.8rem;color:var(--silver);line-height:1.8}
+.ann-author{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid rgba(201,168,76,0.08)}
+.ann-avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--red),#1a1030);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:var(--gold);flex-shrink:0;overflow:hidden}
+.ann-avatar img{width:100%;height:100%;object-fit:cover}
+.ann-author-name{font-size:.72rem;color:var(--gold)}
+.ann-author-role{font-size:.66rem;color:rgba(154,150,168,0.4)}
+
+/* ── WAR COUNCIL with AI ── */
+.chat-layout{display:flex;height:560px;gap:0}
+.chat-sidebar{width:200px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:.8rem 0}
+.sidebar-label{font-size:.58rem;letter-spacing:.18em;color:rgba(154,150,168,0.4);text-transform:uppercase;padding:0 .9rem;margin-bottom:.5rem;font-weight:700}
+.channel-btn{display:flex;align-items:center;gap:.55rem;padding:.55rem .9rem;cursor:pointer;border:none;background:none;color:var(--silver);font-size:.79rem;font-family:'Raleway',sans-serif;transition:all .2s;text-align:left;width:100%}
+.channel-btn:hover{background:rgba(255,255,255,0.03);color:var(--white)}
+.channel-btn.active{background:rgba(201,168,76,0.08);color:var(--gold)}
+.channel-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-green{background:#2ecc71;animation:pulseDot 2s infinite}
+.dot-purple{background:#a78bfa;animation:aiPulse 2s infinite}
+.dot-gold{background:var(--gold)}
+.channel-badge{margin-left:auto;background:rgba(231,76,60,0.2);color:#e74c3c;font-size:.55rem;font-weight:700;padding:.1rem .35rem;border-radius:50px}
+
+.chat-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.chat-topbar{display:flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.chat-topbar-name{font-family:'Cinzel',serif;font-size:.88rem;color:var(--white)}
+.chat-topbar-desc{font-size:.7rem;color:rgba(154,150,168,0.45);margin-left:.3rem}
+.ai-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:.18rem .55rem;border-radius:50px;text-transform:uppercase;margin-left:auto}
+.ai-badge-dot{width:5px;height:5px;border-radius:50%;background:#a78bfa;animation:blink 1.2s infinite}
+
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;padding:.9rem 1.2rem;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,0.15) transparent}
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.15);border-radius:2px}
+.msg{display:flex;gap:.6rem;align-items:flex-start;animation:slideUp .25s ease}
+.msg.own{flex-direction:row-reverse}
+.msg-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:var(--gold);flex-shrink:0;border:1px solid rgba(201,168,76,0.2);overflow:hidden}
+.msg-avatar img{width:100%;height:100%;object-fit:cover}
+.msg-avatar.ai-avatar{background:linear-gradient(135deg,#2d1a5e,#1a0e3a);border-color:rgba(167,139,250,0.4);animation:aiPulse 3s infinite}
+.msg-bubble{max-width:78%}
+.msg-header{display:flex;align-items:center;gap:.3rem;margin-bottom:.2rem}
+.msg.own .msg-header{flex-direction:row-reverse}
+.msg-name{font-size:.7rem;font-weight:700;color:var(--gold)}
+.msg-name.ai-name{color:#a78bfa}
+.msg-time{font-size:.62rem;color:rgba(154,150,168,0.35)}
+.msg-role-badge{font-size:.55rem;font-weight:700;letter-spacing:.07em;padding:.08rem .35rem;border-radius:3px;text-transform:uppercase}
+.role-owner{background:rgba(201,168,76,0.15);color:var(--gold)}
+.role-admin{background:rgba(192,57,43,0.15);color:#e74c3c}
+.role-member{background:rgba(154,150,168,0.1);color:var(--silver)}
+.role-ai{background:rgba(167,139,250,0.15);color:#a78bfa}
+.msg-text{background:#111020 !important;border:1px solid rgba(201,168,76,0.16) !important;border-radius:10px;border-top-left-radius:3px;padding:.55rem .85rem;font-size:.82rem;color:#c8c4d4 !important;line-height:1.7}
+.msg.own .msg-text{background:#16112a !important;border-color:rgba(201,168,76,0.22) !important;border-top-right-radius:3px;border-top-left-radius:10px}
+.msg-text.ai-bubble{background:#120e28 !important;border-color:rgba(167,139,250,0.25) !important}
+.sys-msg{text-align:center;font-size:.67rem;color:rgba(154,150,168,0.3);margin:.2rem 0;letter-spacing:.08em}
+.typing-ind{font-size:.7rem;color:rgba(167,139,250,0.55);padding:.2rem 1.2rem;font-style:italic;min-height:1.3rem;display:flex;align-items:center;gap:.5rem}
+.typing-dots span{display:inline-block;width:4px;height:4px;border-radius:50%;background:#a78bfa;animation:blink 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+
+.chat-input-area{padding:.75rem 1.2rem;border-top:1px solid var(--border);flex-shrink:0}
+.chat-input-row{display:flex;gap:.6rem;align-items:flex-end}
+.chat-input{flex:1;padding:.72rem .95rem;background:#0d0c1e !important;border:1px solid rgba(201,168,76,0.18) !important;border-radius:9px;color:#f0ede8 !important;font-size:.86rem;outline:none;resize:none;min-height:42px;max-height:100px;transition:border .3s;font-family:'Raleway',sans-serif}
+.chat-input:focus{border-color:rgba(201,168,76,0.4) !important}
+.chat-input::placeholder{color:rgba(154,150,168,0.25) !important}
+.chat-input:disabled{opacity:.35;cursor:not-allowed}
+.chat-send{padding:.68rem 1.1rem;background:linear-gradient(135deg,#b8922a,var(--gold));color:#060611;font-weight:700;font-size:.76rem;border:none;border-radius:9px;cursor:pointer;transition:all .3s;font-family:'Raleway',sans-serif;letter-spacing:.08em;flex-shrink:0}
+.chat-send:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,0.35)}
+.chat-send:disabled{opacity:.35;cursor:default;transform:none}
+.ai-hint{font-size:.68rem;color:rgba(167,139,250,0.45);margin-top:.45rem;text-align:center;letter-spacing:.04em}
+
+.chat-login-notice{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.18);border-radius:8px;padding:.65rem 1rem;font-size:.78rem;color:var(--gold);margin:.5rem 1.2rem;display:none;align-items:center;gap:.5rem}
+
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#0b0b1a;border:1px solid var(--border);border-radius:10px;padding:.8rem 1.3rem;font-size:.82rem;color:var(--white);transform:translateY(80px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1);z-index:9999;max-width:280px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:rgba(46,204,113,0.5);color:#2ecc71}
+.toast.error{border-color:rgba(231,76,60,0.5);color:#e74c3c}
+.toast.info{border-color:rgba(201,168,76,0.5);color:var(--gold)}
+
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.88);z-index:100;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);animation:fadeIn .25s ease}
+.modal-box{background:#0b0b1a;border:1px solid var(--border2);border-radius:14px;padding:1.9rem;width:340px;max-width:90%;animation:popIn .4s ease}
+.modal-title{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--white);margin-bottom:.3rem}
+.modal-sub{font-size:.76rem;color:var(--silver);margin-bottom:1.2rem;line-height:1.65}
+.modal-profile{display:flex;flex-direction:column;align-items:center;margin-bottom:1.2rem}
+.modal-avatar{width:68px;height:68px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);margin-bottom:.7rem}
+.modal-avatar img{width:100%;height:100%;object-fit:cover}
+.modal-name{font-family:'Cinzel',serif;font-size:.98rem;color:var(--white)}
+.modal-email{font-size:.74rem;color:var(--silver);margin-top:.2rem}
+.modal-actions{display:flex;gap:.6rem;margin-top:.8rem}
+.modal-confirm{flex:1;padding:.68rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060611;font-weight:700;font-size:.78rem;border:none;border-radius:8px;cursor:pointer;font-family:'Raleway',sans-serif;transition:all .3s}
+.modal-confirm:hover{transform:translateY(-1px)}
+.modal-cancel{flex:1;padding:.68rem;background:none;border:1px solid var(--border);color:var(--silver);font-size:.78rem;border-radius:8px;cursor:pointer;font-family:'Raleway',sans-serif;transition:all .2s}
+.modal-cancel:hover{border-color:rgba(192,57,43,0.5);color:#c0392b}
+.google-profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.8rem}
+.gp-card{padding:.75rem;background:#0d0c1e;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:.55rem}
+.gp-card:hover{border-color:var(--gold);background:#111025}
+.gp-card.selected{border-color:var(--gold);background:#13102a}
+.gp-img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.gp-info{min-width:0}
+.gp-name{font-size:.76rem;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-mail{font-size:.63rem;color:var(--silver);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<div class="hub" id="hub">
+  <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div><div class="bg-orb orb3"></div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('auth')">⚔ Join Clan</button>
+    <button class="tab-btn" onclick="switchTab('announcements')">📢 Announcements</button>
+    <button class="tab-btn" onclick="switchTab('chat')">💬 War Council</button>
+  </div>
+
+  <div class="panel active" id="panel-auth">
+    <div class="auth-wrap">
+      <div id="auth-form-area">
+        <div class="auth-brand">
+         <div class="auth-brand-rune">⚔ Viking Sites</div>
+          <div class="brand-line"></div>
+          <div class="auth-title">Forge Your Warrior Profile</div>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-signup" onclick="switchAuth('signup')">Sign Up</button>
+          <button class="auth-tab" id="tab-signin" onclick="switchAuth('signin')">Sign In</button>
+        </div>
+        <button class="google-btn" onclick="startGoogleFlow()">
+          <svg class="google-icon" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.5 1.2 8.9 3.1l6.6-6.6C35.1 2.7 29.9.5 24 .5 14.9.5 7.1 5.6 3.5 12.9l7.7 6C13 13.3 18 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17z"/><path fill="#FBBC05" d="M10.7 28.9c-.5-1.5-.8-3-.8-4.9s.3-3.4.8-4.9l-7.7-6C1.3 16.2.5 20 .5 24s.8 7.8 2.5 11l7.7-6.1z"/><path fill="#34A853" d="M24 47.5c5.9 0 10.9-1.9 14.5-5.2l-7.5-5.8c-2 1.3-4.5 2-7 2-5.9 0-10.9-3.8-12.8-9l-7.7 6.1C7.2 42.4 15 47.5 24 47.5z"/></svg>
+          Continue with Google
+        </button>
+        <div class="divider"><span>or</span></div>
+        <div id="signup-fields">
+          <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:1.1rem">
+            <div class="avatar-preview" onclick="document.getElementById('avatar-file').click()" id="avatar-preview">
+              <span class="avatar-icon" id="avatar-icon">⚔</span>
+              <img id="avatar-img" src="" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0"/>
+            </div>
+            <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)"/>
+            <div class="avatar-label">Upload profile photo (optional)</div>
+          </div>
+          <div class="field"><label>Warrior Name</label><input type="text" id="inp-name" placeholder="Your display name" oninput="validateName(this)"/><div class="field-hint" id="hint-name"></div></div>
+          <div class="field"><label>Username</label><div class="username-wrap"><span class="username-prefix">@</span><input type="text" id="inp-username" placeholder="vikingwarrior" oninput="validateUsername(this)"/></div><div class="field-hint" id="hint-username"></div></div>
+          <div class="field"><label>Email</label><input type="email" id="inp-email" placeholder="you@domain.com" oninput="validateEmail(this)"/><div class="field-hint" id="hint-email"></div></div>
+          <div class="field"><label>Password</label><input type="password" id="inp-pass" placeholder="••••••••" oninput="validatePass(this)"/><div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div><div class="field-hint" id="hint-pass"></div></div>
+          <div id="captcha-area"></div>
+        </div>
+        <div id="signin-fields" style="display:none">
+          <div class="field"><label>Email or Username</label><input type="text" id="inp-login" placeholder="@vikingwarrior or email" oninput="validateSigninField(this)"/><div class="field-hint" id="hint-login"></div></div>
+          <div class="field"><label>Password</label><input type="password" id="inp-login-pass" placeholder="••••••••" oninput="validateSigninPass(this)"/><div class="field-hint" id="hint-login-pass"></div></div>
+          <div id="captcha-area-signin"></div>
+        </div>
+        <button class="submit-btn" id="auth-submit" onclick="handleAuth()">⚔ Create My Warrior Profile</button>
+      </div>
+      <div id="auth-success" style="display:none">
+        <div class="success-card">
+          <div id="suc-avatar-wrap"></div>
+          <div class="success-name" id="suc-name"></div>
+          <div class="success-handle" id="suc-handle"></div>
+          <div class="success-badge">Warrior</div>
+          <p class="success-msg">Welcome to Viking Sites! You now have full access to the War Council and the AI Oracle.</p>
+          <button class="logout-btn" onclick="logout()">Leave the Clan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-announcements">
+    <div class="ann-header"><h2>Clan Announcements</h2><span style="font-size:.7rem;color:rgba(154,150,168,0.45);letter-spacing:.1em;text-transform:uppercase">Viking Sites HQ</span></div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterAnn('all',this)">All</button>
+      <button class="filter-btn" onclick="filterAnn('update',this)">Updates</button>
+      <button class="filter-btn" onclick="filterAnn('feature',this)">Features</button>
+      <button class="filter-btn" onclick="filterAnn('alert',this)">Alerts</button>
+      <button class="filter-btn" onclick="filterAnn('event',this)">Events</button>
+      <button class="filter-btn" onclick="filterAnn('patch',this)">Patches</button>
+    </div>
+    <div class="ann-list" id="ann-list"></div>
+  </div>
+
+  <div class="panel" id="panel-chat" style="padding:0">
+    <div class="chat-layout">
+      <div class="chat-sidebar">
+        <div class="sidebar-label">Channels</div>
+        <button class="channel-btn active" id="ch-btn-council" onclick="switchChannel('council')">
+          <span class="channel-dot dot-green"></span> war-council
+        </button>
+        <button class="channel-btn" id="ch-btn-oracle" onclick="switchChannel('oracle')">
+          <span class="channel-dot dot-purple"></span> ai oracle
+          <span class="channel-badge">AI</span>
+        </button>
+        <button class="channel-btn" id="ch-btn-projects" onclick="switchChannel('projects')">
+          <span class="channel-dot dot-gold"></span> projects
+        </button>
+        <div class="sidebar-label" style="margin-top:1rem">Online</div>
+        <div style="padding:0 .9rem">
+          <div style="font-size:.73rem;color:var(--silver);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem"><span style="width:6px;height:6px;border-radius:50%;background:rgb(227, 141, 141);display:inline-block"></span>Methuka</div>
+          <div style="font-size:.73rem;color:var(--silver);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem"><span style="width:6px;height:6px;border-radius:50%;background:rgb(227, 141, 141);display:inline-block"></span>Thinuli</div>
+          <div style="font-size:.73rem;color:var(--silver);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem"><span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;display:inline-block"></span>Oracal AI</div>
+          <div style="font-size:.73rem;color:var(--silver);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem"><span style="width:6px;height:6px;border-radius:50%;background:#2ecc71;display:inline-block"></span>Dahamsa</div>
+          <div style="font-size:.73rem;color:var(--silver);display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem"><span style="width:6px;height:6px;border-radius:50%;background:#2ecc71;display:inline-block"></span>Ravija</div>        </div>
+      </div>
+
+      <div class="chat-main">
+        <div class="chat-topbar" id="chat-topbar">
+          <span class="channel-dot dot-green" id="topbar-dot"></span>
+          <span class="chat-topbar-name" id="topbar-name">#war-council</span>
+          <span class="chat-topbar-desc" id="topbar-desc">Clan chat for all warriors</span>
+          <span class="ai-badge" id="ai-badge" style="display:none"><span class="ai-badge-dot"></span> Oracle AI Online</span>
+        </div>
+
+        <div id="chat-login-notice" class="chat-login-notice">
+          ⚔ Join the clan to send messages — <strong style="cursor:pointer;text-decoration:underline;margin-left:.3rem" onclick="switchTab('auth')">sign up free</strong>
+        </div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="typing-ind" id="typing-ind"></div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-row">
+            <textarea class="chat-input" id="chat-input" placeholder="Send a message..." rows="1" onkeydown="chatKeydown(event)"></textarea>
+            <button class="chat-send" id="chat-send-btn" onclick="sendMsg()">Send ⚔</button>
+          </div>
+          <div class="ai-hint" id="ai-hint" style="display:none">· Oracle AI answers as a Viking Sites expert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-container"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ANNOUNCEMENTS=[
+  {id:1,cat:'update',title:'Viking Sites v1.5 is LIVE',body:'Our biggest update yet new portfolio system, improved package customisation, and a blazing fast CDN rollout across all client sites.',author:'Methuka',role:'Owner',time:'2 hours ago',pinned:true},
+  {id:2,cat:'feature',title:'War Council Chat Now Open',body:'The clan now has a live community chat. Warriors can discuss projects, ask for feedback, and connect directly with the team.',author:'Dahamsa Perera',role:'Admin',time:'5 hours ago',pinned:false},
+  {id:3,cat:'event',title:'Free Portfolio Review This Weekend',body:'Drop your site link in the War Council chat this Saturday. Our team will give live feedback.',author:'Methuka',role:'Owner',time:'1 day ago',pinned:false},
+  {id:4,cat:'alert',title:'Scheduled Maintenance May 16th',body:'GitHub Pages CDN maintenance window 02:00–04:00 UTC. Client sites may experience brief slowdowns.',author:'Chamod Pahasara',role:'Dev',time:'2 days ago',pinned:false},
+  {id:5,cat:'patch',title:'Contact Form Spam Fix',body:'Deployed enhanced bot filtering across all Raider and Jarl package contact forms. False positives should be nil.',author:'Thinuli Wickramasinghe',role:'Dev',time:'3 days ago',pinned:false},
+  {id:6,cat:'feature',title:'New: Brand Identity Package',body:"Odin's Blessing subscribers now get a full brand kit — logo, palette, typography guide, and social assets.",author:'Ravija Sesath',role:'Designer',time:'4 days ago',pinned:false},
+  {id:7,cat:'update',title:'SEO Performance Gains Across Client Fleet',body:"After last week's audit sprint, 18 client sites saw Core Web Vitals improvements of 20–40%. Green across the board.",author:'Methuka',role:'Owner',time:'5 days ago',pinned:false},
+];
+const GOOGLE_ACCOUNTS=[{name:'Viking Guest',email:'vikingguest@gmail.com',pic:'dp.png',username:'VIKING GUEST'}];
+const TEAM_MEMBERS={
+  methuka:{name:'Methuka',handle:'methuka',role:'Owner',bg:'#4d0800',pic:'Methzzz.jpg'},
+  dahamsa:{name:'Dahamsa',handle:'dahamsa',role:'Marketing manager',bg:'#0a1a3c',pic:'memberdp.png'},
+  thinuli:{name:'Thinuli',handle:'thinuli',role:'Full stack web dev',bg:'#4a0042',pic:'memberdp.png'},
+  chamod:{name:'Chamod',handle:'chamod',role:'Python dev',bg:'#0a2414',pic:'memberdp.png'},
+  ravija:{name:'Ravija',handle:'ravija',role:'Designer',bg:'#1a0a2e',pic:'memberdp.png'},
+};
+const COUNCIL_SEED=[
+  {handle:'methuka',msg:'Welcome to the War Council clan hub for all warriors. Speak freely!',time:'10:42 AM'},
+  {handle:'dahamsa',msg:'Need help picking a package? Drop your question here!',time:'10:44 AM'},
+  {handle:'thinuli',msg:'Dev tip: convert images to WebP can cut load time in half.',time:'10:51 AM'},
+  {handle:'chamod',msg:'Just pushed the spam filter patch. Live on all sites now.',time:'11:03 AM'},
+  {handle:'methuka',msg:'Free portfolio reviews this Saturday. Bring your sites!',time:'11:10 AM'},
+];
+const ORACLE_SEED=[
+  {handle:'__ai__',msg:"Hey, warrior! I am Odin, Viking Sites' AI Oracle. Ask me anything packages, pricing, web strategies, or Norse wisdom. I am here to serve the clan. ⚔",time:'10:00 AM'},
+  {handle:'dahamsa',msg:'What packages does Viking Sites offer?',time:'10:05 AM'},
+  {handle:'__ai__',msg:"Viking Sites offers four battle-tested packages:\n\n• Raider perfect for beginners, clean portfolio with contact form\n• Jarl — professional multi-page site with SEO optimization\n• Odin's Blessing — full brand identity + advanced features\n• Custom Raid — bespoke build, anything goes\n\nAll packages include GitHub Pages hosting and mobile-first design. Which interests you?",time:'10:05 AM'},
+];
+const PROJECTS_SEED=[
+  {handle:'thinuli',msg:'Starting a new client project thread here feel free to share WIPs and get feedback.',time:'09:00 AM'},
+  {handle:'ravija',msg:"Working on a new brand kit for a fitness client. Dark palette, bold typography. Will share preview soon!",time:'09:15 AM'},
+  {handle:'chamod',msg:'Anyone using Astro for static sites lately? Considering it for our next template.',time:'09:45 AM'},
+];
+const CAPTCHA_QUESTIONS=[
+  {q:'A Viking ship has 8 oars on each side. How many oars total?',opts:['12','16','14','18'],ans:1},
+  {q:'Which of these is NOT a Norse god?',opts:['Odin','Thor','Zeus','Freya'],ans:2},
+  {q:'3 warriors + 5 warriors raid a village. How many raiders?',opts:['7','9','8','6'],ans:2},
+  {q:'Which animal is a symbol of Viking bravery?',opts:['Lamb','Wolf','Cat','Fish'],ans:1},
+  {q:'Who is the owner of Viking Sites?',opts:['Dahamsa','Thinuli','Methuka','Ravija'],ans:2},
+];
+
+let currentUser=null,authMode='signup',currentFilter='all';
+let avatarDataUrl=null,captchaAnswer=null,captchaPassed=false;
+let registeredUsers={},selectedGoogle=null;
+let currentChannel='council';
+let channelMsgs={council:[...COUNCIL_SEED],oracle:[...ORACLE_SEED],projects:[...PROJECTS_SEED]};
+let aiLoading=false;
+
+const VS_SYSTEM=`You are Oracle, Viking Sites' AI Oracle a powerful, wise AI assistant for Viking Sites, a world wide web company. You speak with Viking spirit but are helpful and professional.
+
+Viking Sites context:
+- Owner: Methuka | Manager: Dahamsa (marketing) | Devs: Thinuli (py dev), Chamod (Py dev) | Designer: Ravija
+- Packages: Raider (basic portfolio), Jarl (professional multi-page), Odin's Blessing (full brand identity), Custom Raid (bespoke)
+- All sites hosted on GitHub Pages | Mobile-first | SEO optimized
+- Free portfolio reviews every Saturday in War Council chat
+- Contact: through the War Council or website
+
+Keep replies concise (2-4 sentences or a short list). Use Viking metaphors occasionally but stay practical. End with a helpful question or call to action when appropriate.`;
+
+function toast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';setTimeout(()=>t.classList.remove('show'),3500)}
+function switchTab(tab){document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['auth','announcements','chat'][i]===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+tab).classList.add('active');if(tab==='announcements')renderAnn();if(tab==='chat'){renderChat();updateChatUI();}}
+function switchAuth(mode){authMode=mode;['signup','signin'].forEach(m=>document.getElementById('tab-'+m).classList.toggle('active',m===mode));document.getElementById('signup-fields').style.display=mode==='signup'?'':'none';document.getElementById('signin-fields').style.display=mode==='signin'?'':'none';document.getElementById('auth-submit').textContent=mode==='signup'?'⚔ Create My Warrior Profile':'⚔ Enter the Hall';captchaPassed=false;if(mode==='signup')showCaptcha('captcha-area');else showCaptcha('captcha-area-signin')}
+function showCaptcha(cid){const c=CAPTCHA_QUESTIONS[Math.floor(Math.random()*CAPTCHA_QUESTIONS.length)];captchaAnswer=c.ans;captchaPassed=false;document.getElementById(cid).innerHTML=`<div class="captcha-box"><div class="captcha-label">Bot Check</div><div class="captcha-q">${c.q}</div><div class="captcha-options">${c.opts.map((o,i)=>`<button class="captcha-opt" onclick="checkCaptcha(${i},this,'${cid}')">${o}</button>`).join('')}</div></div>`}
+function checkCaptcha(idx,el,cid){const opts=el.parentElement.querySelectorAll('.captcha-opt');opts.forEach(o=>o.disabled=true);if(idx===captchaAnswer){el.classList.add('correct');captchaPassed=true;toast('Verified! Proceed, warrior.','success')}else{el.classList.add('wrong');opts[captchaAnswer].classList.add('correct');captchaPassed=false;setTimeout(()=>showCaptcha(cid),1800);toast('Wrong! Try again.','error')}}
+function validateName(inp){const v=inp.value.trim();const h=document.getElementById('hint-name');if(!v){inp.className='';h.className='field-hint';h.textContent='';return false}if(v.length<2){inp.className='invalid';h.className='field-hint err';h.textContent='Too short';return false}inp.className='valid';h.className='field-hint ok';h.textContent='Good name';return true}
+function validateUsername(inp){inp.value=inp.value.replace(/[^a-zA-Z0-9_]/g,'').toLowerCase();const v=inp.value;const h=document.getElementById('hint-username');if(!v){inp.className='';h.textContent='';return false}if(v.length<3){inp.className='invalid';h.className='field-hint err';h.textContent='Min 3 chars';return false}inp.className='valid';h.className='field-hint ok';h.textContent='@'+v+' available';return true}
+function validateEmail(inp){const v=inp.value.trim();const h=document.getElementById('hint-email');const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;if(!v){inp.className='';h.textContent='';return false}if(!re.test(v)){inp.className='invalid';h.className='field-hint err';h.textContent='Invalid email';return false}inp.className='valid';h.className='field-hint ok';h.textContent='Valid email';return true}
+function validatePass(inp){const v=inp.value;const h=document.getElementById('hint-pass');const bar=document.getElementById('strength-fill');if(!v){inp.className='';h.textContent='';bar.style.width='0';return false}let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const cols=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#27ae60'];const labs=['Very weak','Weak','Fair','Strong','Very strong'];bar.style.width=(s/5*100)+'%';bar.style.background=cols[s-1]||'#e74c3c';h.className='field-hint '+(s>=3?'ok':'err');h.textContent=labs[s-1]||'Very weak';if(v.length<8){inp.className='invalid';return false}inp.className='valid';return s>=2}
+function validateSigninField(inp){if(!inp.value.trim()){inp.className='';return false}inp.className='valid';return true}
+function validateSigninPass(inp){if(!inp.value||inp.value.length<4){inp.className='invalid';return false}inp.className='valid';return true}
+function handleAvatarUpload(inp){const file=inp.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{avatarDataUrl=e.target.result;const img=document.getElementById('avatar-img');img.src=avatarDataUrl;img.style.display='block';document.getElementById('avatar-icon').style.display='none';toast('Photo uploaded!','success')};reader.readAsDataURL(file)}
+
+function startGoogleFlow(){document.getElementById('modal-container').innerHTML=`<div class="modal-overlay"><div class="modal-box"><div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.5 1.2 8.9 3.1l6.6-6.6C35.1 2.7 29.9.5 24 .5 14.9.5 7.1 5.6 3.5 12.9l7.7 6C13 13.3 18 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17z"/><path fill="#FBBC05" d="M10.7 28.9c-.5-1.5-.8-3-.8-4.9s.3-3.4.8-4.9l-7.7-6C1.3 16.2.5 20 .5 24s.8 7.8 2.5 11l7.7-6.1z"/><path fill="#34A853" d="M24 47.5c5.9 0 10.9-1.9 14.5-5.2l-7.5-5.8c-2 1.3-4.5 2-7 2-5.9 0-10.9-3.8-12.8-9l-7.7 6.1C7.2 42.4 15 47.5 24 47.5z"/></svg><div class="modal-title">Choose a Google account</div></div><div class="modal-sub">No real account here — use guest to explore.</div><div class="google-profiles-grid">${GOOGLE_ACCOUNTS.map((a,i)=>`<div class="gp-card" onclick="selectGoogle(${i},this)"><img class="gp-img" src="${a.pic}" onerror="this.style.display='none'"/><div class="gp-info"><div class="gp-name">${a.name}</div><div class="gp-mail">${a.email}</div></div></div>`).join('')}</div><div class="modal-actions"><button class="modal-cancel" onclick="closeModal()">Cancel</button><button class="modal-confirm" onclick="confirmGoogle()">Continue</button></div></div></div>`;selectedGoogle=null}
+function selectGoogle(idx,el){document.querySelectorAll('.gp-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');selectedGoogle=GOOGLE_ACCOUNTS[idx]}
+function confirmGoogle(){if(!selectedGoogle){toast('Select an account!','error');return}closeModal();setTimeout(()=>{document.getElementById('modal-container').innerHTML=`<div class="modal-overlay"><div class="modal-box"><div class="modal-title">Confirm Sign In</div><div class="modal-sub">Signing in to Viking Sites with this Google account.</div><div class="modal-profile"><div class="modal-avatar"><img src="${selectedGoogle.pic}" style="width:100%;height:100%;object-fit:cover"/></div><div class="modal-name">${selectedGoogle.name}</div><div class="modal-email">${selectedGoogle.email}</div></div><div style="background:rgba(46,204,113,0.06);border:1px solid rgba(46,204,113,0.2);border-radius:7px;padding:.65rem .9rem;font-size:.74rem;color:#2ecc71;margin-bottom:.8rem">Google verified · No password needed</div><div class="modal-actions"><button class="modal-cancel" onclick="closeModal()">Cancel</button><button class="modal-confirm" onclick="loginWithGoogle()">⚔ Join the Clan</button></div></div></div>`},300)}
+function loginWithGoogle(){closeModal();if(!selectedGoogle)return;login({displayName:selectedGoogle.name,username:selectedGoogle.username,email:selectedGoogle.email,pic:selectedGoogle.pic,method:'google'})}
+function closeModal(){document.getElementById('modal-container').innerHTML=''}
+function handleAuth(){const btn=document.getElementById('auth-submit');if(authMode==='signup'){if(!validateName(document.getElementById('inp-name')))return toast('Enter your warrior name!','error');if(!validateUsername(document.getElementById('inp-username')))return toast('Fix your username.','error');if(!validateEmail(document.getElementById('inp-email')))return toast('Enter a valid email.','error');if(!validatePass(document.getElementById('inp-pass')))return toast('Password too weak!','error');if(!captchaPassed)return toast('Complete the bot check!','error');const name=document.getElementById('inp-name').value.trim();const username=document.getElementById('inp-username').value.trim();const email=document.getElementById('inp-email').value.trim();btn.innerHTML='<span class="spinner"></span>Forging…';btn.disabled=true;setTimeout(()=>{btn.innerHTML='⚔ Create My Warrior Profile';btn.disabled=false;registeredUsers[email]={displayName:name,username,email,pic:avatarDataUrl};login({displayName:name,username,email,pic:avatarDataUrl,method:'email'})},1400)}else{const lv=document.getElementById('inp-login').value.trim();const pv=document.getElementById('inp-login-pass').value;if(!lv)return toast('Enter email or username!','error');if(!pv)return toast('Enter password!','error');if(!captchaPassed)return toast('Complete the bot check!','error');btn.innerHTML='<span class="spinner"></span>Verifying…';btn.disabled=true;setTimeout(()=>{btn.innerHTML='⚔ Enter the Hall';btn.disabled=false;const found=Object.values(registeredUsers).find(u=>u.email===lv||u.username===lv);if(found)login({...found,method:'email'});else{toast('Account not found. Sign up first!','error');setTimeout(()=>switchAuth('signup'),1500)}},1200)}}
+function login(user){currentUser=user;const wrap=document.getElementById('suc-avatar-wrap');wrap.innerHTML=user.pic?`<div class="suc-avatar"><img src="${user.pic}" onerror="this.parentElement.style.display='none'"/></div>`:`<div class="suc-avatar-placeholder">${user.displayName.slice(0,1).toUpperCase()}</div>`;document.getElementById('suc-name').textContent='⚔ '+user.displayName;document.getElementById('suc-handle').textContent='@'+(user.username||user.email.split('@')[0]);document.getElementById('auth-form-area').style.display='none';document.getElementById('auth-success').style.display='';updateChatUI();toast('Welcome, '+user.displayName.split(' ')[0]+'! ⚔','success')}
+function logout(){currentUser=null;avatarDataUrl=null;document.getElementById('auth-form-area').style.display='';document.getElementById('auth-success').style.display='none';['inp-name','inp-username','inp-email','inp-pass'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.className=''}});document.getElementById('avatar-img').src='';document.getElementById('avatar-img').style.display='none';document.getElementById('avatar-icon').style.display='';showCaptcha('captcha-area');captchaPassed=false;updateChatUI();toast('You have left the clan.','info')}
+
+function switchChannel(ch){
+  currentChannel=ch;
+  ['council','oracle','projects'].forEach(c=>{document.getElementById('ch-btn-'+c).classList.toggle('active',c===ch)});
+  const topDot=document.getElementById('topbar-dot');
+  const topName=document.getElementById('topbar-name');
+  const topDesc=document.getElementById('topbar-desc');
+  const aiBadge=document.getElementById('ai-badge');
+  const aiHint=document.getElementById('ai-hint');
+  if(ch==='council'){topName.textContent='#war-council';topDesc.textContent='Clan chat for all warriors';topDot.className='channel-dot dot-green';aiBadge.style.display='none';aiHint.style.display='none'}
+  else if(ch==='oracle'){topName.textContent='#ai-oracle';topDesc.textContent='Ask Odin AI anything';topDot.className='channel-dot dot-purple';aiBadge.style.display='inline-flex';aiHint.style.display='block'}
+  else{topName.textContent='#projects';topDesc.textContent='WIPs, feedback and builds';topDot.className='channel-dot dot-gold';aiBadge.style.display='none';aiHint.style.display='none'}
+  renderChat();
+}
+
+function updateChatUI(){
+  const notice=document.getElementById('chat-login-notice');
+  const input=document.getElementById('chat-input');
+  const btn=document.getElementById('chat-send-btn');
+  if(currentUser){notice.style.display='none';input.disabled=false;btn.disabled=false;input.placeholder=currentChannel==='oracle'?'Ask Odin AI anything…':'Send a message, @'+(currentUser.username||'warrior')+'…'}
+  else{notice.style.display='flex';input.disabled=true;btn.disabled=true;input.placeholder='Join the clan to chat…'}}
+
+function renderChat(){
+  const box=document.getElementById('chat-messages');
+  const msgs=channelMsgs[currentChannel]||[];
+  const labels={council:'— The War Council — May 14 —',oracle:'— Odin AI Oracle — Always Online —',projects:'— Projects Channel — May 14 —'};
+  box.innerHTML=`<div class="sys-msg">${labels[currentChannel]}</div>`;
+  msgs.forEach(m=>{
+    const isAI=m.handle==='__ai__';
+    const isOwn=!isAI&&currentUser&&(m.handle===currentUser.username||m.handle===currentUser.email);
+    const mem=TEAM_MEMBERS[m.handle];
+    const name=isAI?'Odin AI':isOwn?(currentUser.displayName||m.handle):(mem?mem.name:m.handle);
+    const role=isAI?'AI':(isOwn?'Member':(mem?mem.role:'Member'));
+    const pic=isOwn&&currentUser.pic?currentUser.pic:(mem&&!isAI?mem.pic:null);
+    const bg=isAI?'#1a1045':(mem?mem.bg:'#2e1500');
+    const avatarContent=isAI?'✦':(pic?`<img src="${pic}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"/>`:(name.slice(0,2).toUpperCase()));
+    const roleCls=isAI?'ai':(role==='Owner'?'owner':role==='Admin'||role.includes('Dev')||role==='Designer'||role.includes('manager')?'admin':'member');
+    const el=document.createElement('div');
+    el.className='msg '+(isOwn?'own':'');
+    const formattedMsg=m.msg.replace(/\n/g,'<br>');
+    el.innerHTML=`<div class="msg-avatar${isAI?' ai-avatar':''}" style="background:${bg};color:${isAI?'#a78bfa':'var(--gold)'}">${avatarContent}</div><div class="msg-bubble"><div class="msg-header"><span class="msg-name${isAI?' ai-name':''}">${isAI?'@odin-ai':'@'+(isOwn?(currentUser.username||name):m.handle)}</span><span class="msg-role-badge role-${roleCls}">${role}</span><span class="msg-time">${m.time}</span></div><div class="msg-text${isAI?' ai-bubble':''}">${formattedMsg}</div></div>`;
+    box.appendChild(el);
+  });
+  box.scrollTop=box.scrollHeight;
+  updateChatUI();
+}
+
+function chatKeydown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
+
+async function sendMsg(){
+  if(!currentUser)return;
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();if(!text)return;
+  const now=new Date();
+  const time=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const userHandle=currentUser.username||currentUser.email;
+  channelMsgs[currentChannel].push({handle:userHandle,msg:text,time});
+  input.value='';renderChat();
+  if(currentChannel==='oracle'){
+    await askOdinAI(text,time);
+  } else if(Math.random()>0.5){
+    showTeamTyping();
+  }
+}
+
+async function askOdinAI(userMsg,userTime){
+  if(aiLoading)return;aiLoading=true;
+  const typingEl=document.getElementById('typing-ind');
+  typingEl.innerHTML='<span style="color:rgba(167,139,250,0.6);font-size:.7rem">Odin AI is thinking</span><span class="typing-dots"><span></span><span></span><span></span></span>';
+  const oracleMsgs=channelMsgs['oracle'];
+  const history=oracleMsgs.slice(-10).map(m=>({role:m.handle==='__ai__'?'assistant':'user',content:m.msg}));
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:VS_SYSTEM,messages:history})});
+    const data=await res.json();
+    const reply=data.content&&data.content[0]?data.content[0].text:'Apologies warrior, the oracle is resting. Try again shortly.';
+    const now=new Date();
+    channelMsgs['oracle'].push({handle:'__ai__',msg:reply,time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  }catch(e){
+    channelMsgs['oracle'].push({handle:'__ai__',msg:"The oracle's connection to Asgard was disrupted. Please try again, warrior.",time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  }
+  typingEl.innerHTML='';aiLoading=false;renderChat();
+}
+
+function showTeamTyping(){
+  const keys=Object.keys(TEAM_MEMBERS);
+  const mem=TEAM_MEMBERS[keys[Math.floor(Math.random()*keys.length)]];
+  const el=document.getElementById('typing-ind');
+  el.textContent=mem.name+' is typing…';
+  const replies=['Welcome!','Great energy in this clan!','Need help? Just ask.','Raid on!','The clan grows stronger!','Hey there how was your day?','Bro someone follow this acc methz.dev on tiktok.He is the owner of Viking Sites.' ,'Nice to see new people','' ];
+  setTimeout(()=>{
+    const now=new Date();
+    channelMsgs[currentChannel].push({handle:mem.handle,msg:replies[Math.floor(Math.random()*replies.length)],time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+    el.textContent='';renderChat();
+  },1800+Math.random()*1200);
+}
+
+function renderAnn(){
+  const list=document.getElementById('ann-list');
+  const filtered=currentFilter==='all'?ANNOUNCEMENTS:ANNOUNCEMENTS.filter(a=>a.cat===currentFilter);
+  const sorted=[...filtered].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+  list.innerHTML=sorted.map(a=>{const mem=Object.values(TEAM_MEMBERS).find(m=>m.name===a.author);const pic=mem?`<img src="${mem.pic}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"/>`:'';return `<div class="ann-card cat-${a.cat}"><div class="ann-meta"><span class="ann-badge badge-${a.cat}">${a.cat}</span>${a.pinned?'<span class="ann-pinned">📌 Pinned</span>':''}<span class="ann-time">${a.time}</span></div><div class="ann-title">${a.title}</div><div class="ann-body">${a.body}</div><div class="ann-author"><div class="ann-avatar">${pic}${!mem?a.author.slice(0,2).toUpperCase():''}</div><div><div class="ann-author-name">${a.author}</div><div class="ann-author-role">${a.role} · Viking Sites</div></div></div></div>`}).join('')}
+function filterAnn(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAnn()}
+
+showCaptcha('captcha-area');renderAnn();renderChat();updateChatUI();
+</script>
